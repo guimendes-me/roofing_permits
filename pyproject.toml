@@ -1,0 +1,14 @@
+[project]
+name = "martelo-data-engineer-challenge"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "duckdb>=1.2.1",
+    "jupyter>=1.0.0",
+    "jupysql>=0.10.0",
+    "pandas>=2.0.0",
+    "duckdb-engine>=0.11.0",
+    "matplotlib>=3.10.8",
+]
