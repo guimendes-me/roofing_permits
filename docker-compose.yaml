@@ -3,6 +3,10 @@
 #
 # Imagem customizada: airflow-marteloai (build: airflow/Dockerfile).
 # Pastas do Airflow apontam para ./airflow (dags, logs, config, plugins, data, duckdb).
+#
+# Marimo (app reativo): https://marimo.io — deploy: https://marimo.io/blog/deploying-with-docker
+# Build: marimo/Dockerfile (marimo run app.py -p 9090). Acesso: http://localhost:9090
+#
 # Uso: docker compose build && docker compose up -d (na raiz do projeto)
 
 x-airflow-common:
@@ -29,7 +33,6 @@ x-airflow-common:
     - ./airflow/config:/opt/airflow/config
     - ./airflow/plugins:/opt/airflow/plugins
     - ./data:/opt/airflow/data
-    - ./duckdb:/opt/airflow/duckdb:rw
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on
@@ -116,7 +119,7 @@ services:
       <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
-
+        
   airflow-init:
     <<: *airflow-common
     entrypoint: /bin/bash

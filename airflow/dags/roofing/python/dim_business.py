@@ -101,14 +101,16 @@ DIM_BUSINESS_SQL = """
 CREATE OR REPLACE TABLE silver.dim_business AS
 WITH cte_business AS (
     SELECT DISTINCT
-        marteloai.silver.fc_normalize_business_name(ucase(BusinessName)) AS name,
-        marteloai.silver.fc_get_business_license(ucase(BusinessName)) AS license,
-        marteloai.silver.fc_get_business_structure(ucase(BusinessName)) AS structure
+        marteloai.silver.fc_normalize_business_name(
+            split(BusinessName, ';')[1]
+        ) AS name,
+        marteloai.silver.fc_get_business_license(name) AS license,
+        marteloai.silver.fc_get_business_structure(name) AS structure
     FROM marteloai.bronze.roofing
     WHERE BusinessName IS NOT NULL
 )
 SELECT DISTINCT
-    hash(bs.name) AS id,
+    hash(bs.name)::varchar AS id,
     bc.group_id AS "group",
     bs.name AS name,
     first_value(license) OVER (PARTITION BY bc.group_id ORDER BY license DESC NULLS LAST) AS license,

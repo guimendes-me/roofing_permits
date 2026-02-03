@@ -32,7 +32,7 @@ base AS (
 ),
 normalized AS (
     SELECT
-        hash(ucase(trim(name_full_raw::varchar))) AS id,
+        hash(ucase(trim(name_full_raw::varchar)))::varchar AS id,
         ucase(trim(name_full_raw::varchar))       AS full_name,
         ucase(trim(name_first_raw::varchar))      AS first_name,
         ucase(trim(name_middle_raw::varchar))     AS middle_name,

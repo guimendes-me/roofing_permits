@@ -65,7 +65,7 @@ def roofing():
             params={"path": "/opt/airflow/data/georef-united-states-of-america-zc-point.parquet"},
         )
 
-        [roofing, usa_geo_ref]
+        roofing >> usa_geo_ref
 
 
     @task_group

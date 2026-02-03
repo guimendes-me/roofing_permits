@@ -32,12 +32,11 @@ trim(
 
 -- fact_permit: fato por permit (id + effective_date para incremental)
 CREATE TABLE IF NOT EXISTS marteloai.silver.fact_permit (
-    business_id BIGINT,
+    business_id VARCHAR,
     property_id VARCHAR,
-    owner_id BIGINT,
+    owner_id VARCHAR,
     permit_id VARCHAR,
     date_id INTEGER,
-    building_permit_id VARCHAR,
     permit_number VARCHAR,
     effective_date DATE,
     zipcode VARCHAR,
@@ -89,7 +88,7 @@ CREATE TABLE IF NOT EXISTS marteloai.silver.dim_property (
 
 -- dim_owner: uma linha por proprietário (id para incremental)
 CREATE TABLE IF NOT EXISTS marteloai.silver.dim_owner (
-    id BIGINT PRIMARY KEY,
+    id VARCHAR PRIMARY KEY,
     full_name VARCHAR,
     first_name VARCHAR,
     middle_name VARCHAR,
@@ -121,7 +120,8 @@ CREATE TABLE IF NOT EXISTS marteloai.silver.dim_owner (
 
 -- dim_address: referência geográfica por ZCTA (id para incremental)
 CREATE TABLE IF NOT EXISTS marteloai.silver.dim_address (
-    id BIGINT PRIMARY KEY,
+    id VARCHAR PRIMARY KEY,
+    zipcode VARCHAR,
     stusps_code VARCHAR,
     ste_name VARCHAR,
     zcta VARCHAR,
@@ -140,7 +140,7 @@ CREATE TABLE IF NOT EXISTS marteloai.silver.dim_address (
 );
 
 -- dim_permit: uma linha por permit (id = BuildingPermitID; incremental por id + EffectiveDate)
-CREATE TABLE IF NOT EXISTS marteloai.silver.dim_permit (
+CREATE OR REPLACE TABLE marteloai.silver.dim_permit (
     id VARCHAR PRIMARY KEY,
     permit_number VARCHAR,
     status VARCHAR,
@@ -152,7 +152,7 @@ CREATE TABLE IF NOT EXISTS marteloai.silver.dim_permit (
 
 -- dim_date: espinha de datas (full replace no Python; estrutura para compatibilidade)
 CREATE TABLE IF NOT EXISTS marteloai.silver.dim_date (
-    id INTEGER PRIMARY KEY,
+    id VARCHAR PRIMARY KEY,
     date_key INTEGER,
     full_date DATE,
     year INTEGER,

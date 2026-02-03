@@ -1,17 +1,20 @@
 -- fact_permit: carga INCREMENTAL por (building_permit_id, effective_date).
 -- permit_id = BuildingPermitID (FK para silver.dim_permit.id).
 INSERT INTO marteloai.silver.fact_permit
-SELECT
-    hash(marteloai.silver.fc_normalize_business_name(ucase(b.BusinessName))) AS business_id,
+SELECT    
+    hash(
+      marteloai.silver.fc_normalize_business_name(
+        split(BusinessName, ';')[1]::varchar
+      )
+    )::varchar as business_id,
     coalesce(b.ATTOMID::varchar, hash(b.PropertyAddressFull || '|' || b.PropertyAddressCity || '|' || b.PropertyAddressZIP)::varchar) AS property_id,
     CASE
         WHEN b.PartyOwner1NameFull IS NOT NULL AND trim(b.PartyOwner1NameFull::varchar) != ''
-        THEN hash(ucase(trim(b.PartyOwner1NameFull::varchar)))
+        THEN hash(ucase(trim(b.PartyOwner1NameFull::varchar)))::varchar
         ELSE NULL
     END AS owner_id,
     b.BuildingPermitID::varchar AS permit_id,
     cast(strftime(cast(b.EffectiveDate AS date), '%Y%m%d') AS integer) AS date_id,
-    b.BuildingPermitID AS building_permit_id,
     b.PermitNumber AS permit_number,
     b.EffectiveDate AS effective_date,
     b.PropertyAddressZIP AS zipcode,
@@ -27,5 +30,5 @@ SELECT
 FROM marteloai.bronze.roofing b
 WHERE NOT EXISTS (
     SELECT 1 FROM marteloai.silver.fact_permit f
-    WHERE f.building_permit_id = b.BuildingPermitID AND f.effective_date = b.EffectiveDate
+    WHERE f.permit_id = b.BuildingPermitID AND f.effective_date = b.EffectiveDate
 );

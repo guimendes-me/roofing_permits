@@ -21,11 +21,11 @@ def fc_normalize_permit_type(permit_type: str | None) -> dict[str, str]:
 
     u = (permit_type or "").upper()
 
-    if "NEW" in u and "BUILD" in u:
+    if "NEW" in u:
         return {"group": "BUILDING_NEW", "description": "New building construction (residential or commercial)"}
     if "ADDITION" in u:
         return {"group": "BUILDING_ADDITION", "description": "Building additions and expansions"}
-    if "REMODEL" in u or "RENOVATION" in u or "ALTERATION" in u:
+    if "REMODEL" in u or "RENOVATION" in u or "ALTERATION" in u or "REROOF" in u:
         return {"group": "BUILDING_REMODEL", "description": "Building remodels, renovations, and alterations"}
     if "MAINTENANCE" in u or "REPAIR" in u:
         return {"group": "BUILDING_MAINTENANCE", "description": "Minor building maintenance and repairs"}
@@ -64,12 +64,6 @@ def fc_normalize_permit_type(permit_type: str | None) -> dict[str, str]:
 def run(conn) -> None:
     # Carga INCREMENTAL: bronze com EffectiveDate > max(effective_date) da fato; insere só ids novos (BuildingPermitID).
     sql = """
-        WITH max_date AS (
-            SELECT coalesce(max(effective_date), '1900-01-01'::date) AS md FROM marteloai.silver.fact_permit
-        ),
-        new_bronze AS (
-            SELECT r.* FROM marteloai.bronze.roofing r CROSS JOIN max_date WHERE r.EffectiveDate > max_date.md
-        )
         SELECT
             BuildingPermitID AS building_permit_id,
             PermitNumber     AS permit_number,
@@ -78,13 +72,10 @@ def run(conn) -> None:
             "Type"           AS type_full,
             SubType          AS sub_type,
             "Description"    AS description
-        FROM new_bronze
+        FROM bronze.roofing
         ORDER BY BuildingPermitID
     """
     df = conn.execute(sql).fetch_df()
-    if df.empty:
-        logger.info("Nenhum registro novo para silver.dim_permit")
-        return
 
     # Normalizar type (primeiro item do split) para group e description
     type_str = df["type_first"].fillna("").astype(str).str.strip()
@@ -98,9 +89,8 @@ def run(conn) -> None:
 
     conn.register("dim_permit_df", df)
     conn.execute("""
-        INSERT INTO marteloai.silver.dim_permit (id, permit_number, status, type, subtype, description, "group")
+        create or replace table marteloai.silver.dim_permit as
         SELECT id, permit_number, status, type, sub_type, description, "group"
         FROM dim_permit_df
-        WHERE id NOT IN (SELECT id FROM marteloai.silver.dim_permit)
     """)
     logger.info("Carga incremental silver.dim_permit: %d linhas consideradas", len(df))

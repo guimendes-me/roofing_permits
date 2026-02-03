@@ -1,0 +1,187 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.19.7"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "92efd913326810be8187a47916bc40d4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"roofing-permits-analytics\">Roofing Permits \u2013 Analytics</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "c8c88cd6507c1dfdcf40a01870421ea7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "cba2215a5ec87a6a0571b696f7739ba2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "3bf2f9a1d245115911acb68797bbea22",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"permits-ao-longo-do-tempo\">Permits ao longo do tempo</h3></span><marimo-ui-element object-id='nWHF-0' random-id='de37dfec-b9bd-44da-6e8d-aff46dafa4af'><marimo-vega data-initial-value='{}' data-label='null' data-spec='{&quot;config&quot;:{&quot;view&quot;:{&quot;continuousWidth&quot;:300,&quot;continuousHeight&quot;:300}},&quot;data&quot;:{&quot;url&quot;:&quot;./@file/3643-13055258-24GLag4t.csv&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;csv&quot;}},&quot;mark&quot;:{&quot;type&quot;:&quot;line&quot;,&quot;point&quot;:true},&quot;encoding&quot;:{&quot;tooltip&quot;:[{&quot;field&quot;:&quot;full_date&quot;,&quot;type&quot;:&quot;temporal&quot;},{&quot;field&quot;:&quot;permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},{&quot;field&quot;:&quot;total_job_value&quot;,&quot;type&quot;:&quot;quantitative&quot;}],&quot;x&quot;:{&quot;field&quot;:&quot;full_date&quot;,&quot;title&quot;:&quot;Data&quot;,&quot;type&quot;:&quot;temporal&quot;},&quot;y&quot;:{&quot;field&quot;:&quot;permits&quot;,&quot;title&quot;:&quot;Permits&quot;,&quot;type&quot;:&quot;quantitative&quot;}},&quot;height&quot;:280,&quot;title&quot;:&quot;Permits ao longo do tempo&quot;,&quot;width&quot;:&quot;container&quot;,&quot;&#36;schema&quot;:&quot;https://vega.github.io/schema/vega-lite/v6.1.0.json&quot;}' data-chart-selection='true' data-field-selection='true' data-embed-options='{}'></marimo-vega></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\u001b[33m[W 260203 03:35:23 altair_transformer:79]\u001b(B\u001b[m Failed to convert data to arrow format, falling back to CSV: `Import pyarrow` failed.  Use pip or conda to install the pyarrow package.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "dcb8d3af60eb1051c35eb8642d4e4c06",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"permits-por-ano-e-mes\">Permits por ano e m\u00eas</h3></span><marimo-ui-element object-id='iLit-0' random-id='170161c5-e7eb-b4be-1682-d53746066ee1'><marimo-vega data-initial-value='{}' data-label='null' data-spec='{&quot;config&quot;:{&quot;view&quot;:{&quot;continuousWidth&quot;:300,&quot;continuousHeight&quot;:300}},&quot;data&quot;:{&quot;url&quot;:&quot;./@file/800-13055258-lp01FBkz.csv&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;csv&quot;}},&quot;mark&quot;:{&quot;type&quot;:&quot;bar&quot;},&quot;encoding&quot;:{&quot;color&quot;:{&quot;field&quot;:&quot;total_job_value&quot;,&quot;scale&quot;:{&quot;scheme&quot;:&quot;blues&quot;},&quot;title&quot;:&quot;Job value&quot;,&quot;type&quot;:&quot;quantitative&quot;},&quot;tooltip&quot;:[{&quot;field&quot;:&quot;ano_mes&quot;,&quot;type&quot;:&quot;nominal&quot;},{&quot;field&quot;:&quot;permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},{&quot;field&quot;:&quot;total_job_value&quot;,&quot;type&quot;:&quot;quantitative&quot;}],&quot;x&quot;:{&quot;field&quot;:&quot;ano_mes&quot;,&quot;sort&quot;:&quot;-y&quot;,&quot;title&quot;:&quot;Ano-M\u00eas&quot;,&quot;type&quot;:&quot;nominal&quot;},&quot;y&quot;:{&quot;field&quot;:&quot;permits&quot;,&quot;title&quot;:&quot;Permits&quot;,&quot;type&quot;:&quot;quantitative&quot;}},&quot;height&quot;:280,&quot;title&quot;:&quot;Permits por ano e m\u00eas&quot;,&quot;width&quot;:&quot;container&quot;,&quot;&#36;schema&quot;:&quot;https://vega.github.io/schema/vega-lite/v6.1.0.json&quot;}' data-chart-selection='true' data-field-selection='true' data-embed-options='{}'></marimo-vega></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\u001b[33m[W 260203 03:35:23 altair_transformer:79]\u001b(B\u001b[m Failed to convert data to arrow format, falling back to CSV: `Import pyarrow` failed.  Use pip or conda to install the pyarrow package.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "16707e2e2f7d7cfd74a1455efb05b09d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"top-grupos-de-contratados\">Top grupos de contratados</h3></span><marimo-ui-element object-id='ZHCJ-0' random-id='46b3f187-38a8-7b45-d5ef-31bc0ea6e5a8'><marimo-vega data-initial-value='{}' data-label='null' data-spec='{&quot;config&quot;:{&quot;view&quot;:{&quot;continuousWidth&quot;:300,&quot;continuousHeight&quot;:300}},&quot;data&quot;:{&quot;url&quot;:&quot;./@file/654-13055258-w2fS0QAU.csv&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;csv&quot;}},&quot;mark&quot;:{&quot;type&quot;:&quot;bar&quot;},&quot;encoding&quot;:{&quot;color&quot;:{&quot;value&quot;:&quot;#2c3e50&quot;},&quot;tooltip&quot;:[{&quot;field&quot;:&quot;business_group&quot;,&quot;type&quot;:&quot;nominal&quot;},{&quot;field&quot;:&quot;permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},{&quot;field&quot;:&quot;total_job_value&quot;,&quot;type&quot;:&quot;quantitative&quot;}],&quot;x&quot;:{&quot;field&quot;:&quot;permits&quot;,&quot;title&quot;:&quot;Permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},&quot;y&quot;:{&quot;field&quot;:&quot;business_group&quot;,&quot;sort&quot;:&quot;-x&quot;,&quot;title&quot;:&quot;Grupo de neg\u00f3cio&quot;,&quot;type&quot;:&quot;nominal&quot;}},&quot;height&quot;:320,&quot;title&quot;:&quot;Top grupos de contratados (por permits)&quot;,&quot;width&quot;:&quot;container&quot;,&quot;&#36;schema&quot;:&quot;https://vega.github.io/schema/vega-lite/v6.1.0.json&quot;}' data-chart-selection='true' data-field-selection='true' data-embed-options='{}'></marimo-vega></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\u001b[33m[W 260203 03:35:30 altair_transformer:79]\u001b(B\u001b[m Failed to convert data to arrow format, falling back to CSV: `Import pyarrow` failed.  Use pip or conda to install the pyarrow package.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "d1a7882e9fa224b4441ea86d5395303c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"permits-por-tipo\">Permits por tipo</h3></span><marimo-ui-element object-id='ROlb-0' random-id='c564f8d7-d298-e000-8289-c24ca88e1c78'><marimo-vega data-initial-value='{}' data-label='null' data-spec='{&quot;config&quot;:{&quot;view&quot;:{&quot;continuousWidth&quot;:300,&quot;continuousHeight&quot;:300}},&quot;data&quot;:{&quot;url&quot;:&quot;./@file/384-13055258-9EjYXOUj.csv&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;csv&quot;}},&quot;mark&quot;:{&quot;type&quot;:&quot;bar&quot;},&quot;encoding&quot;:{&quot;color&quot;:{&quot;value&quot;:&quot;#16a085&quot;},&quot;tooltip&quot;:[{&quot;field&quot;:&quot;permit_group&quot;,&quot;type&quot;:&quot;nominal&quot;},{&quot;field&quot;:&quot;permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},{&quot;field&quot;:&quot;total_job_value&quot;,&quot;type&quot;:&quot;quantitative&quot;}],&quot;x&quot;:{&quot;field&quot;:&quot;permits&quot;,&quot;title&quot;:&quot;Permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},&quot;y&quot;:{&quot;field&quot;:&quot;permit_group&quot;,&quot;sort&quot;:&quot;-x&quot;,&quot;title&quot;:&quot;Tipo de permit&quot;,&quot;type&quot;:&quot;nominal&quot;}},&quot;height&quot;:300,&quot;title&quot;:&quot;Permits por tipo (dim_permit)&quot;,&quot;width&quot;:&quot;container&quot;,&quot;&#36;schema&quot;:&quot;https://vega.github.io/schema/vega-lite/v6.1.0.json&quot;}' data-chart-selection='true' data-field-selection='true' data-embed-options='{}'></marimo-vega></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\u001b[33m[W 260203 03:44:22 altair_transformer:79]\u001b(B\u001b[m Failed to convert data to arrow format, falling back to CSV: `Import pyarrow` failed.  Use pip or conda to install the pyarrow package.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "cb1025903d8a8ceabc2e84cf36d698bf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"permits-por-tipo-de-proprietario\">Permits por tipo de propriet\u00e1rio</h3></span><marimo-ui-element object-id='qnkX-0' random-id='ccc38f0d-23ed-3d11-036b-a661dd62d919'><marimo-vega data-initial-value='{}' data-label='null' data-spec='{&quot;config&quot;:{&quot;view&quot;:{&quot;continuousWidth&quot;:300,&quot;continuousHeight&quot;:300}},&quot;data&quot;:{&quot;url&quot;:&quot;./@file/126-13055258-6xQj9tMO.csv&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;csv&quot;}},&quot;mark&quot;:{&quot;type&quot;:&quot;arc&quot;,&quot;innerRadius&quot;:50},&quot;encoding&quot;:{&quot;color&quot;:{&quot;field&quot;:&quot;owner_type&quot;,&quot;legend&quot;:{&quot;orient&quot;:&quot;bottom&quot;},&quot;title&quot;:&quot;Tipo de propriet\u00e1rio&quot;,&quot;type&quot;:&quot;nominal&quot;},&quot;theta&quot;:{&quot;field&quot;:&quot;permits&quot;,&quot;title&quot;:&quot;Permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},&quot;tooltip&quot;:[{&quot;field&quot;:&quot;owner_type&quot;,&quot;type&quot;:&quot;nominal&quot;},{&quot;field&quot;:&quot;permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},{&quot;field&quot;:&quot;total_job_value&quot;,&quot;type&quot;:&quot;quantitative&quot;}]},&quot;height&quot;:280,&quot;title&quot;:&quot;Permits por tipo de propriet\u00e1rio&quot;,&quot;width&quot;:&quot;container&quot;,&quot;&#36;schema&quot;:&quot;https://vega.github.io/schema/vega-lite/v6.1.0.json&quot;}' data-chart-selection='true' data-field-selection='true' data-embed-options='{}'></marimo-vega></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\u001b[33m[W 260203 03:35:22 altair_transformer:79]\u001b(B\u001b[m Failed to convert data to arrow format, falling back to CSV: `Import pyarrow` failed.  Use pip or conda to install the pyarrow package.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "09792a9dbd3ad00d0d6b77964369c64a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"permits-por-county\">Permits por county</h3></span><marimo-ui-element object-id='TqIu-0' random-id='56af2c71-f13a-13f8-ed43-9e6db1572061'><marimo-vega data-initial-value='{}' data-label='null' data-spec='{&quot;config&quot;:{&quot;view&quot;:{&quot;continuousWidth&quot;:300,&quot;continuousHeight&quot;:300}},&quot;data&quot;:{&quot;url&quot;:&quot;./@file/157-13055258-u1ONig3Z.csv&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;csv&quot;}},&quot;mark&quot;:{&quot;type&quot;:&quot;bar&quot;},&quot;encoding&quot;:{&quot;color&quot;:{&quot;value&quot;:&quot;#8e44ad&quot;},&quot;tooltip&quot;:[{&quot;field&quot;:&quot;county_name&quot;,&quot;type&quot;:&quot;nominal&quot;},{&quot;field&quot;:&quot;permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},{&quot;field&quot;:&quot;total_job_value&quot;,&quot;type&quot;:&quot;quantitative&quot;}],&quot;x&quot;:{&quot;field&quot;:&quot;permits&quot;,&quot;title&quot;:&quot;Permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},&quot;y&quot;:{&quot;field&quot;:&quot;county_name&quot;,&quot;sort&quot;:&quot;-x&quot;,&quot;title&quot;:&quot;County&quot;,&quot;type&quot;:&quot;nominal&quot;}},&quot;height&quot;:320,&quot;title&quot;:&quot;Permits por county (dim_property)&quot;,&quot;width&quot;:&quot;container&quot;,&quot;&#36;schema&quot;:&quot;https://vega.github.io/schema/vega-lite/v6.1.0.json&quot;}' data-chart-selection='true' data-field-selection='true' data-embed-options='{}'></marimo-vega></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\u001b[33m[W 260203 03:47:14 altair_transformer:79]\u001b(B\u001b[m Failed to convert data to arrow format, falling back to CSV: `Import pyarrow` failed.  Use pip or conda to install the pyarrow package.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "5b0738773b76e5ed35308db41bd5d7a1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"permits-por-material-de-teto\">Permits por material de teto</h3></span><marimo-ui-element object-id='Vxnm-0' random-id='14947d17-375d-f9ff-6903-669f9cf44d02'><marimo-vega data-initial-value='{}' data-label='null' data-spec='{&quot;config&quot;:{&quot;view&quot;:{&quot;continuousWidth&quot;:300,&quot;continuousHeight&quot;:300}},&quot;data&quot;:{&quot;url&quot;:&quot;./@file/241-13055258-muNRn9TZ.csv&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;csv&quot;}},&quot;mark&quot;:{&quot;type&quot;:&quot;bar&quot;},&quot;encoding&quot;:{&quot;color&quot;:{&quot;value&quot;:&quot;#e67e22&quot;},&quot;tooltip&quot;:[{&quot;field&quot;:&quot;roof_material&quot;,&quot;type&quot;:&quot;nominal&quot;},{&quot;field&quot;:&quot;permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},{&quot;field&quot;:&quot;total_job_value&quot;,&quot;type&quot;:&quot;quantitative&quot;}],&quot;x&quot;:{&quot;field&quot;:&quot;permits&quot;,&quot;title&quot;:&quot;Permits&quot;,&quot;type&quot;:&quot;quantitative&quot;},&quot;y&quot;:{&quot;field&quot;:&quot;roof_material&quot;,&quot;sort&quot;:&quot;-x&quot;,&quot;title&quot;:&quot;Material de teto&quot;,&quot;type&quot;:&quot;nominal&quot;}},&quot;height&quot;:260,&quot;title&quot;:&quot;Permits por material de teto&quot;,&quot;width&quot;:&quot;container&quot;,&quot;&#36;schema&quot;:&quot;https://vega.github.io/schema/vega-lite/v6.1.0.json&quot;}' data-chart-selection='true' data-field-selection='true' data-embed-options='{}'></marimo-vega></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "\u001b[33m[W 260203 03:35:22 altair_transformer:79]\u001b(B\u001b[m Failed to convert data to arrow format, falling back to CSV: `Import pyarrow` failed.  Use pip or conda to install the pyarrow package.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    }
+  ]
+}

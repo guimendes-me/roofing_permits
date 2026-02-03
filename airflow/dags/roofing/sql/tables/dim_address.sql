@@ -1,11 +1,9 @@
 -- dim_address: carga INCREMENTAL por id (apenas registros de usa_geo_ref que ainda não existem em silver).
-INSERT INTO marteloai.silver.dim_address
-SELECT
-    hash(
-        coalesce(ucase(trim(stusps_code)), '') || '|' ||
-        coalesce(ucase(trim(zcta)), '') || '|' ||
-        coalesce(ucase(trim(primary_coty_code)), '')
-    ) AS id,
+-- Deduplica por id: usa_geo_ref pode ter várias linhas com mesmo (stusps_code, zcta, primary_coty_code).
+create or replace table marteloai.silver.dim_address as
+SELECT DISTINCT
+    hash(ucase(trim(zip_code)))::varchar AS id,
+    zip_code AS zipcode,
     ucase(trim(stusps_code))     AS stusps_code,
     ucase(trim(ste_name))        AS ste_name,
     ucase(trim(zcta))            AS zcta,
@@ -22,8 +20,3 @@ SELECT
     ucase(trim(timezone))           AS timezone,
     geo_point_2d
 FROM marteloai.bronze.usa_geo_ref g
-WHERE hash(
-    coalesce(ucase(trim(g.stusps_code)), '') || '|' ||
-    coalesce(ucase(trim(g.zcta)), '') || '|' ||
-    coalesce(ucase(trim(g.primary_coty_code)), '')
-) NOT IN (SELECT id FROM marteloai.silver.dim_address);
