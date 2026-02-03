@@ -1,7 +1,5 @@
--- dim_address: referência geográfica por ZCTA (Zip Code Tabulation Area).
--- Fonte: bronze.usa_geo_ref (georef-united-states-of-america-zc-point).
--- Campos texto padronizados em uppercase (ucase).
-CREATE OR REPLACE TABLE silver.dim_address AS
+-- dim_address: carga INCREMENTAL por id (apenas registros de usa_geo_ref que ainda não existem em silver).
+INSERT INTO marteloai.silver.dim_address
 SELECT
     hash(
         coalesce(ucase(trim(stusps_code)), '') || '|' ||
@@ -18,10 +16,14 @@ SELECT
     ucase(trim(primary_coty_name))   AS primary_coty_name,
     ucase(trim(county_weights))      AS county_weights,
     ucase(trim(coty_name))           AS coty_name,
-    ucase(trim(cty_code))             AS cty_code,
-    ucase(trim(imprecise))            AS imprecise,
-    ucase(trim(military))             AS military,
-    ucase(trim(timezone))             AS timezone,
+    ucase(trim(cty_code))            AS cty_code,
+    ucase(trim(imprecise))           AS imprecise,
+    ucase(trim(military))            AS military,
+    ucase(trim(timezone))           AS timezone,
     geo_point_2d
-FROM marteloai.bronze.usa_geo_ref
-ORDER BY stusps_code, zcta, primary_coty_code;
+FROM marteloai.bronze.usa_geo_ref g
+WHERE hash(
+    coalesce(ucase(trim(g.stusps_code)), '') || '|' ||
+    coalesce(ucase(trim(g.zcta)), '') || '|' ||
+    coalesce(ucase(trim(g.primary_coty_code)), '')
+) NOT IN (SELECT id FROM marteloai.silver.dim_address);

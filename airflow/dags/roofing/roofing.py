@@ -2,8 +2,12 @@
 DAG: roofing
 
 Pipeline que carrega parquets (bronze.roofing, bronze.usa_geo_ref) e popula
-as tabelas silver no DuckDB: dim_business, dim_property, dim_owner, dim_permit_type,
-dim_date, dim_address e fact_permit.
+as tabelas silver no DuckDB.
+
+- setup_schema: executa sql/setup.sql (schemas, UDFs e CREATE TABLE das tabelas silver).
+- bronze: carga full dos parquets em bronze.roofing e bronze.usa_geo_ref.
+- silver: cargas incrementais por id e EffectiveDate (exceto dim_business e dim_date, que são full).
+  Ordem: dimensões (dim_business, dim_permit, dim_date, dim_property, dim_owner, dim_address) primeiro, depois fact_permit.
 
 Caminho do banco no container: /opt/airflow/duckdb/marteloai.db
 Dados: /opt/airflow/data/
@@ -22,7 +26,7 @@ from duckdb_provider.hooks.duckdb_hook import DuckDBHook
 
 from roofing.python import dim_business as dim_business_script
 from roofing.python import dim_date as dim_date_script
-from roofing.python import dim_permit_type as dim_permit_type_script
+from roofing.python import dim_permit as dim_permit_script
 
 
 @dag(
@@ -73,10 +77,10 @@ def roofing():
             dim_business_script.run(conn)
 
         @task
-        def dim_permit_type():
+        def dim_permit():
             hook = DuckDBHook("duckdb_marteloai")
             conn = hook.get_conn()
-            dim_permit_type_script.run(conn)
+            dim_permit_script.run(conn)
 
         @task
         def dim_date():
@@ -86,28 +90,32 @@ def roofing():
 
         dim_property = SQLExecuteQueryOperator(
             task_id="dim_property",
+            database="marteloai",
             sql="tables/dim_property.sql",
             autocommit=True,
         )
         dim_owner = SQLExecuteQueryOperator(
             task_id="dim_owner",
+            database="marteloai",
             sql="tables/dim_owner.sql",
             autocommit=True,
         )
         dim_address = SQLExecuteQueryOperator(
             task_id="dim_address",
+            database="marteloai",
             sql="tables/dim_address.sql",
             autocommit=True,
         )
         fact_permit = SQLExecuteQueryOperator(
             task_id="fact_permit",
+            database="marteloai",
             sql="tables/fact_permit.sql",
             autocommit=True,
         )
 
         [
             dim_business(),
-            dim_permit_type(),
+            dim_permit(),
             dim_date(),
             dim_property,
             dim_owner,
